@@ -1,41 +1,409 @@
-<html>
-    <head>
-        <title>www.hergempra.com</title>
-        <link rel="stylesheet" href="style.css" />
-    </head>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beranda — hergempra, situs pribadi</title>
+    <meta name="description" content="Situs pribadi Hergempra: perkenalan singkat, catatan belajar, dan kontak. Dibangun dengan HTML dan CSS murni." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E3A5F'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23FFFFFF' text-anchor='middle'%3Eh.%3C/text%3E%3C/svg%3E" />
+<style>
+/* ============================================================
+   hergempra.com — situs pribadi
+   Revisi desain 2026 · gaya: korporat netral
+   Struktur berkas: variabel -> dasar -> header -> komponen
+   -> halaman -> footer -> responsif
+   ============================================================ */
 
-    <body>
-        <!-- NAVIGATION BAR -->
-        <div class="navbar-container">
-            <ul class="ul-navbar">
-                <li class="li-navbar">
-                    <a href="index.html" class="a-navbar">HOME</a>
+/* ---------- VARIABEL ---------- */
+:root {
+  --paper:     #FBFBF9;   /* latar utama, putih sedikit hangat   */
+  --surface:   #F0F2EF;   /* panel / baris hover                 */
+  --ink:       #1C2430;   /* teks utama, hampir hitam            */
+  --ink-soft:  #55606E;   /* teks sekunder                       */
+  --line:      #D9DCE0;   /* garis pembatas tipis                */
+  --navy:      #1E3A5F;   /* aksen: judul nomor, tautan, tombol  */
+  --navy-deep: #14263F;   /* aksen saat kursor melayang          */
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- DASAR ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  /* footer selalu menempel dasar layar walau halaman pendek */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* konten mengisi ruang yang tersisa */
+main { flex: 1; }
+
+/* tampilan saat teks diseleksi */
+::selection { background: var(--navy); color: #fff; }
+
+a { color: var(--navy); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; display: block; }
+
+/* fokus keyboard yang jelas (aksesibilitas) */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* tautan "lompat ke konten" untuk pembaca layar */
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--navy); color: #fff;
+  padding: 10px 18px; font-size: 13px; z-index: 50;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- LAYOUT ---------- */
+.container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+/* label kecil di atas judul, gaya laporan */
+.kicker {
+  display: flex; align-items: center;
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--navy); margin-bottom: 18px;
+}
+.kicker::before {
+  content: ""; width: 28px; height: 1px;
+  background: var(--navy); margin-right: 12px;
+}
+
+/* ---------- HEADER / NAVBAR ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 64px;
+}
+.brand {
+  font-size: 16px; font-weight: 700; letter-spacing: .02em;
+  color: var(--ink);
+}
+.brand:hover { text-decoration: none; }
+.brand .dot { color: var(--navy); }
+
+.menu { display: flex; gap: 6px; list-style: none; }
+.menu a {
+  display: inline-block;
+  padding: 8px 10px 6px;
+  font-size: 12.5px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+}
+.menu a:hover { color: var(--ink); text-decoration: none; }
+.menu a.active { color: var(--navy); border-bottom-color: var(--navy); }
+
+/* ---------- TOMBOL ---------- */
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  font-size: 12.5px; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  border: 1px solid var(--navy);
+  border-radius: 2px;
+  transition: background-color .15s ease, color .15s ease;
+}
+.btn:hover { background: var(--navy-deep); border-color: var(--navy-deep); color: #fff; text-decoration: none; }
+
+.btn-solid { background: var(--navy); color: #fff; }
+.btn-solid:hover { background: var(--navy-deep); }
+.btn-outline { background: transparent; color: var(--navy); }
+
+/* ---------- HALAMAN: KEPALA ---------- */
+.page-head { padding-top: 64px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+.page-head h1, .hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3rem);
+  font-weight: 700; letter-spacing: -.015em; line-height: 1.12;
+}
+.lead {
+  margin-top: 18px; max-width: 54ch;
+  font-size: 1.05rem; color: var(--ink-soft);
+}
+
+/* ---------- HALAMAN: BERANDA ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.35fr .9fr;
+  gap: 56px; align-items: center;
+  padding-top: 72px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* potret: cetakan terpasang, hitam-putih;
+   warna aslinya muncul saat kursor melayang */
+.portrait { justify-self: center; margin-top: 10px; }
+.portrait .frame {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+.portrait img {
+  width: 100%; max-width: 280px;
+  filter: grayscale(1) contrast(1.04);
+  transition: filter .35s ease;
+}
+.portrait:hover img { filter: none; }
+.fig-cap {
+  margin-top: 12px; max-width: 300px;
+  font-family: var(--serif); font-style: italic;
+  font-size: 13.5px; color: var(--ink-soft); line-height: 1.55;
+}
+.fig-cap .fn { font-size: 12px; color: var(--ink-soft); }
+
+/* baris data ala sampul laporan */
+.meta-row {
+  display: flex; flex-wrap: wrap; gap: 10px 48px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.meta-row div { font-size: 14px; color: var(--ink); }
+.meta-row dt {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 2px;
+}
+
+/* daftar isi situs */
+.section { padding-top: 52px; padding-bottom: 52px; }
+.sec-head { margin-bottom: 26px; }
+.sec-head h2 {
+  font-size: 13px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.sec-head .no {
+  font-family: var(--serif); font-style: italic;
+  font-size: 14px; color: var(--navy); margin-right: 10px;
+}
+
+.toc { list-style: none; }
+.toc a {
+  display: grid;
+  grid-template-columns: 52px 210px 1fr 34px;
+  gap: 20px; align-items: baseline;
+  padding: 18px 10px;
+  border-top: 1px solid var(--line);
+  color: inherit;
+}
+.toc li:last-child a { border-bottom: 1px solid var(--line); }
+.toc a:hover { background: var(--surface); text-decoration: none; }
+.toc .no { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--navy); }
+.toc .t { font-size: 16px; font-weight: 700; color: var(--ink); }
+.toc .d { font-size: 14px; color: var(--ink-soft); }
+.toc .arrow { color: var(--navy); font-size: 15px; }
+
+/* ---------- HALAMAN: TENTANG ---------- */
+.prose p { max-width: 62ch; margin-bottom: 16px; }
+
+/* tabel minat, gaya tabel laporan: garis tebal di atas kepala */
+.tbl { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.tbl th {
+  text-align: left; padding: 12px 10px 10px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .13em; text-transform: uppercase;
+  color: var(--ink-soft);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.tbl td { padding: 14px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl .no { font-family: var(--serif); font-style: italic; color: var(--navy); white-space: nowrap; }
+.tbl .topic { font-weight: 700; white-space: nowrap; }
+.tbl .note { color: var(--ink-soft); font-size: 14.5px; }
+
+/* arsip catatan belajar */
+.figure { margin-top: 26px; }
+.figure .frame {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+.figure img { margin: 0 auto; }
+.figure .fig-cap { max-width: 520px; }
+
+/* ---------- HALAMAN: KONTAK ---------- */
+.c-list { list-style: none; }
+.c-list li {
+  display: grid; grid-template-columns: 170px 1fr;
+  gap: 24px; align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.c-list .label {
+  font-size: 11.5px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.c-list .value { font-size: 16px; }
+.c-list .muted { color: var(--ink-soft); }
+
+.note-box {
+  margin-top: 36px; max-width: 580px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border-left: 3px solid var(--navy);
+  font-size: 14.5px; color: var(--ink-soft);
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer { margin-top: 76px; background: var(--ink); color: #B9C1CC; }
+.footer-inner {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  padding-top: 28px; padding-bottom: 28px;
+  font-size: 12.5px; letter-spacing: .02em;
+}
+.footer-inner strong { color: #E8EBF0; font-weight: 600; }
+
+/* ---------- RESPONSIF ---------- */
+@media (max-width: 880px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding-top: 56px;
+    padding-bottom: 48px;
+  }
+  .portrait { justify-self: start; }
+}
+
+@media (max-width: 720px) {
+  .page-head { padding-top: 44px; padding-bottom: 28px; }
+  .section { padding-top: 40px; padding-bottom: 40px; }
+
+  /* menu tetap muat: jarak lebih rapat */
+  .nav { height: 58px; }
+  .menu a { padding: 8px 7px 5px; font-size: 11.5px; letter-spacing: .1em; }
+
+  /* daftar isi: dua kolom, deskripsi turun ke bawah */
+  .toc a { grid-template-columns: 40px 1fr auto; }
+  .toc .d { grid-column: 2; grid-row: 2; }
+
+  /* daftar kontak: label di atas nilai */
+  .c-list li { grid-template-columns: 1fr; gap: 4px; }
+
+  .tbl th, .tbl td { padding: 10px 6px; }
+  .tbl .note { font-size: 13.5px; }
+}
+
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#konten">Langsung ke konten</a>
+
+    <!-- NAVBAR -->
+    <header class="site-header">
+        <div class="container nav">
+            <a class="brand" href="index.html">hergempra<span class="dot">.</span></a>
+            <nav aria-label="Navigasi utama">
+                <ul class="menu">
+                    <li><a href="index.html" class="active" aria-current="page">Beranda</a></li>
+                    <li><a href="about.html">Tentang</a></li>
+                    <li><a href="contact.html">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="konten">
+        <!-- HERO -->
+        <section class="container hero">
+            <div>
+                <p class="kicker">Situs pribadi &middot; edisi pertama</p>
+                <h1>Halo, saya Hergempra.</h1>
+                <p class="lead">
+                    Ini situs web pertama saya — dibangun pelan-pelan dari nol,
+                    tanpa template dan tanpa framework. Isinya sederhana:
+                    tentang saya, arsip catatan belajar, dan cara menghubungi saya.
+                </p>
+                <div class="cta-row">
+                    <a class="btn btn-solid" href="about.html">Kenali saya</a>
+                    <a class="btn btn-outline" href="contact.html">Kirim pesan</a>
+                </div>
+            </div>
+
+            <figure class="portrait">
+                <div class="frame">
+                    <img src="dyem.jpg" alt="Foto Hergempra, tersenyum memakai kacamata putih dan anting" width="280" height="240" />
+                </div>
+                <figcaption class="fig-cap">
+                    Potret resmi situs ini — hitam-putih supaya terlihat tenang.
+                    <span class="fn"><br />* Arahkan kursor ke foto untuk versi warna aslinya.</span>
+                </figcaption>
+            </figure>
+        </section>
+
+        <!-- DATA SAMPUL, ala halaman muka laporan -->
+        <section class="container">
+            <dl class="meta-row">
+                <div><dt>Berdiri</dt><dd>2026</dd></div>
+                <div><dt>Bahasa</dt><dd>Indonesia</dd></div>
+                <div><dt>Dibangun dengan</dt><dd>HTML + CSS</dd></div>
+                <div><dt>Status</dt><dd>Berkembang terus</dd></div>
+            </dl>
+        </section>
+
+        <!-- DAFTAR ISI -->
+        <section class="container section">
+            <div class="sec-head">
+                <h2><span class="no">i.</span> Daftar isi</h2>
+            </div>
+            <ul class="toc">
+                <li>
+                    <a href="about.html">
+                        <span class="no">01</span>
+                        <span class="t">Tentang saya</span>
+                        <span class="d">Perkenalan singkat, minat, dan hal yang sedang saya pelajari.</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
                 </li>
-
-                <li class="li-navbar">
-                    <a href="about.html" class="a-navbar">ABOUT ME</a>
+                <li>
+                    <a href="about.html#catatan">
+                        <span class="no">02</span>
+                        <span class="t">Catatan belajar</span>
+                        <span class="d">Arsip latihan terbaru: lima soal persamaan diferensial.</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
                 </li>
-
-                <li class="li-navbar">
-                    <a href="contact.html" class="a-navbar">CONTACT ME</a>
+                <li>
+                    <a href="contact.html">
+                        <span class="no">03</span>
+                        <span class="t">Kontak</span>
+                        <span class="d">Alamat email dan saluran lain untuk menghubungi saya.</span>
+                        <span class="arrow">&rarr;</span>
+                    </a>
                 </li>
             </ul>
-        </div>
-        <!-- NAVIGATION BAR SELESAI -->
+        </section>
+    </main>
 
-        <!-- CONTENT 1 -->
-        <div class="content-container">
-            <a href="https://www.myinstants.com/en/instant/hidup-jokowi-83844/" class="a-content">
-                <img src="dyem.jpg" class="img-content" />
-                <p>Heyy You Welcome</p>
-            </a>
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span><strong>hergempra</strong> &middot; situs pribadi</span>
+            <span>&copy; 2026 — dibangun dengan HTML &amp; CSS murni</span>
         </div>
-        <!-- CONTENT 1 END -->
-
-        <!-- FOOTER -->
-        <div class="footer-container">
-            <h1 class="h1-footer">copyright 2026</h1>
-        </div>
-        <!-- FOOTER END -->
-    </body>
+    </footer>
+</body>
 </html>
